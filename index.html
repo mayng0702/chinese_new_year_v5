@@ -322,7 +322,27 @@
   function createGameCardElement(game) {
     const earnPts = calculateGameEarnPoints();
     const card = document.createElement('button'); card.type = 'button'; card.className = 'game-white-card p-4 flex flex-col items-center justify-between text-center relative group cursor-pointer'; card.onclick = () => openGameModal(game.id);
-    card.innerHTML = `<span class="w-16 h-16 rounded-2xl bg-amber-50 border border-deep-gold/30 flex items-center justify-center text-4xl shadow-xs group-hover:scale-105 transition">${game.emoji}</span><span class="text-deep-gold font-display font-bold text-base leading-tight mt-2.5">${game.name}</span><span class="text-card-gray text-[11px] font-medium mt-1 line-clamp-1">${game.partner}</span><span class="mt-2 inline-block bg-amber-100 text-deep-gold font-extrabold text-[10px] px-2.5 py-0.5 rounded-full border border-deep-gold/25">下載 +${earnPts} pts</span><span class="text-deep-gold text-xs font-black mt-1.5 self-end">↗</span>`;
+    card.innerHTML = `
+<div class="w-20 h-20 rounded-2xl bg-amber-50 border border-deep-gold/30 flex items-center justify-center overflow-hidden shadow-xs group-hover:scale-105 transition">
+    <img src="${game.emoji}" alt="${game.name}" class="w-full h-full object-contain">
+</div>
+
+<span class="text-deep-gold font-display font-bold text-base leading-tight mt-2.5">
+    ${game.name}
+</span>
+
+<span class="text-card-gray text-[11px] font-medium mt-1 line-clamp-1">
+    ${game.partner}
+</span>
+
+<span class="mt-2 inline-block bg-amber-100 text-deep-gold font-extrabold text-[10px] px-2.5 py-0.5 rounded-full border border-deep-gold/25">
+    下載 +${earnPts} pts
+</span>
+
+<span class="text-deep-gold text-xs font-black mt-1.5 self-end">
+    ↗
+</span>
+`;
     return card;
   }
   function renderGames() {
@@ -369,8 +389,13 @@
   function openGameModal(gameId) {
     const game = GAMES.find((g) => g.id === gameId); if (!game) return; userState.selectedGameId = game.id;
     const earnPts = calculateGameEarnPoints()
-    document.getElementById('modal-game-icon').src = game.emoji;
-    document.getElementById('modal-game-icon').alt = game.name;
+    const iconContainer = document.getElementById('modal-game-icon');
+
+iconContainer.innerHTML = `
+    <img src="${game.emoji}"
+         alt="${game.name}"
+         class="game-icon">
+`;
     document.getElementById('modal-game-partner').textContent = `合作平台：${game.partner}`;
     document.getElementById('modal-game-desc').textContent = game.desc;
     document.getElementById('modal-download-btn').textContent = `前往合作網站下載 (+${earnPts} points)`;
