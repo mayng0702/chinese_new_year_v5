@@ -239,6 +239,11 @@
     downloadedGameIds: [],
     ledger: []
   };
+  const iconContainer = document.getElementById('modal-game-icon');
+
+iconContainer.innerHTML = `
+  <img src="${game.image}" alt="${game.name}" class="game-icon">
+`;
   let toastTimer = null;
   function showToast(message) { const box = document.getElementById('toast-box'); if (!box) return; box.textContent = message; box.classList.remove('hidden'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => { box.classList.add('hidden'); }, 2800); }
   function calculateMembershipExpiryText() {
