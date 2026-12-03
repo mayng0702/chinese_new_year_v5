@@ -472,8 +472,16 @@ iconContainer.innerHTML = `
     const homeShareBtnText = document.getElementById('home-share-btn-text'); if (homeShareBtnText) homeShareBtnText.textContent = `分享 +${sharePts}`;
     const profileShareBtnText = document.getElementById('profile-share-btn-text'); if (profileShareBtnText) profileShareBtnText.textContent = `分享至所有程式（+${sharePts} points）`;
     const modalShareBtnText = document.getElementById('modal-share-btn-text'); if (modalShareBtnText) modalShareBtnText.textContent = `分享至所有程式（+${sharePts} points）`;
-    const shareBadgeEl = document.getElementById('share-daily-badge'); if (shareBadgeEl) shareBadgeEl.textContent = `今日剩餘 ${remainingShares}/${POINT_RULES.dailyShareLimit} 次（每次 +${sharePts}）`;
+const shareBadgeEl = document.getElementById('share-daily-badge');
 
+if (shareBadgeEl) {
+    shareBadgeEl.textContent =
+        `今日剩餘 ${remainingShares}/${POINT_RULES.dailyShareLimit} 次（每次 +${sharePts}）`;
+}
+
+renderGames();
+renderRewards(summary.balance);
+renderLedger();
   }
   window.addEventListener('DOMContentLoaded', () => { renderAll(); setTimeout(() => { if (!userState.suppressAutoShareModal) openShareModal(); }, 1200); });
 </script>
