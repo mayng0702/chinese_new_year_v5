@@ -321,30 +321,42 @@
   function toggleVipBoost() { userState.isVip = !userState.isVip; renderAll(); showToast(userState.isVip ? `👑 已開啟 VIP ${POINT_RULES.vipMultiplier}x 雙倍儲分！` : '已切換為標準 1x 儲分模式'); }
   function createGameCardElement(game) {
     const earnPts = calculateGameEarnPoints();
-    const card = document.createElement('button'); card.type = 'button'; card.className = 'game-white-card p-4 flex flex-col items-center justify-between text-center relative group cursor-pointer'; card.onclick = () => openGameModal(game.id);
+
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className =
+        'game-white-card p-4 flex flex-col items-center justify-between text-center relative group cursor-pointer';
+
+    card.onclick = () => openGameModal(game.id);
+
+    const iconHtml = game.emoji.endsWith('.png')
+        ? `<img src="${game.emoji}" alt="${game.name}" class="w-full h-full object-contain">`
+        : `<span class="text-4xl">${game.emoji}</span>`;
+
     card.innerHTML = `
-<div class="w-20 h-20 rounded-2xl bg-amber-50 border border-deep-gold/30 flex items-center justify-center overflow-hidden shadow-xs group-hover:scale-105 transition">
-    <img src="${game.emoji}" alt="${game.name}" class="w-full h-full object-contain">
-</div>
+        <div class="w-16 h-16 rounded-2xl bg-amber-50 border border-deep-gold/30 flex items-center justify-center overflow-hidden shadow-xs group-hover:scale-105 transition">
+            ${iconHtml}
+        </div>
 
-<span class="text-deep-gold font-display font-bold text-base leading-tight mt-2.5">
-    ${game.name}
-</span>
+        <span class="text-deep-gold font-display font-bold text-base leading-tight mt-2.5">
+            ${game.name}
+        </span>
 
-<span class="text-card-gray text-[11px] font-medium mt-1 line-clamp-1">
-    ${game.partner}
-</span>
+        <span class="text-card-gray text-[11px] font-medium mt-1 line-clamp-1">
+            ${game.partner}
+        </span>
 
-<span class="mt-2 inline-block bg-amber-100 text-deep-gold font-extrabold text-[10px] px-2.5 py-0.5 rounded-full border border-deep-gold/25">
-    下載 +${earnPts} pts
-</span>
+        <span class="mt-2 inline-block bg-amber-100 text-deep-gold font-extrabold text-[10px] px-2.5 py-0.5 rounded-full border border-deep-gold/25">
+            下載 +${earnPts} pts
+        </span>
 
-<span class="text-deep-gold text-xs font-black mt-1.5 self-end">
-    ↗
-</span>
-`;
+        <span class="text-deep-gold text-xs font-black mt-1.5 self-end">
+            ↗
+        </span>
+    `;
+
     return card;
-  }
+}
   function renderGames() {
     const homeGrid = document.getElementById('home-games-grid');
     const allGrid = document.getElementById('all-games-grid');
