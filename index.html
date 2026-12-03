@@ -194,24 +194,24 @@
     <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 border border-deep-gold/40 flex items-center justify-center text-4xl">🧧</div>
     <h3 class="text-deep-gold font-display font-bold text-2xl">分享好友賺積分</h3>
     <p class="text-card-gray text-xs leading-relaxed">點擊下方「分享至所有程式」，自選 WhatsApp、WeChat、Instagram 或其他手機程式將連結傳送給朋友，完成分享即自動累積積分！</p>
-    <div class="bg-[#FFF9E6] border border-deep-gold/25 rounded-xl px-3 py-2 text-[11px] font-bold text-deep-gold break-all">https://mayng0702.github.io/chinese_new_year_v5</div>
+    <div class="bg-[#FFF9E6] border border-deep-gold/25 rounded-xl px-3 py-2 text-[11px] font-bold text-deep-gold break-all">https://mayng0702.github.io/chinese_new_year_v2</div>
     <button type="button" onclick="handleNativeShare('自動彈窗自選程式分享')" class="w-full bg-laisee-red text-bright-gold font-black text-sm py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-1.5 active:scale-95 transition"><span>📤</span><span id="modal-share-btn-text">分享至所有程式</span></button>
     <div class="flex flex-col gap-1.5 pt-1"><button type="button" onclick="closeShareModal(false)" class="text-card-gray text-xs font-semibold py-1.5 hover:underline">稍後再分享</button><button type="button" onclick="closeShareModal(true)" class="text-card-gray/80 text-[11px] py-1 hover:underline">今日不再自動彈出</button></div>
   </div>
 </div>
 <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] hidden bg-[#FFFDF5] text-deep-gold border-2 border-deep-gold font-extrabold text-xs px-4 py-2.5 rounded-full shadow-2xl max-w-[90vw] text-center"></div>
 <script>
-  const SHARE_URL = 'https://mayng0702.github.io/chinese_new_year_v5';
+  const SHARE_URL = 'https://mayng0702.github.io/chinese_new_year_v2';
   const POINT_RULES = { baseDownloadPoints: 50, baseSharePoints: 150, vipMultiplier: 2, standardMultiplier: 1, dailyShareLimit: 20 };
   const GAMES = [
-    { id: 'letter-adventure', name: 'Letter Adventure', emoji: '🐻', partner: 'ABC Phonics Studio', desc: '跟隨喜慶小熊探索 26 個英文字母發音冒險，點擊跳轉合作網站下載即可賺取導流積分。', url: 'https://example.com/download/letter-adventure' },
-    { id: 'sound-bingo', name: 'Sound Bingo', emoji: '🎤', partner: 'SoundWave Kids', desc: '聆聽自然拼讀語音配對賓果格，訓練耳朵辨音反應力，立即前往下載儲分。', url: 'https://example.com/download/sound-bingo' },
-    { id: 'word-puzzle', name: 'Word Puzzle', emoji: '🧩', partner: 'PuzzleWord Edu', desc: '拼合字母積木組成常見單字，培養拼讀規律與詞彙記憶，跳轉下載即加分。', url: 'https://example.com/download/word-puzzle' },
-    { id: 'reading-quest', name: 'Reading Quest', emoji: '📖', partner: 'StoryBook Hub', desc: '閱讀趣味短篇自然拼讀繪本並完成小任務，前往外部合作平台下載賺取積分。', url: 'https://example.com/download/reading-quest' },
-    { id: 'lai-see-catch', name: 'Lai See Catch', emoji: '🧧', partner: 'FestivePlay Lab', desc: '新年喜慶接利是拼讀挑戰，快速辨識正確拼音接住金幣與利是，下載即儲分。', url: 'https://example.com/download/lai-see-catch' },
-    { id: 'memory-match', name: 'Memory Match', emoji: '🃏', partner: 'MindSpark Academy', desc: '翻牌配對字母、圖案與發音卡片，鍛鍊專注力與短期記憶，點擊下載累積積分。', url: 'https://example.com/download/memory-match' },
-    { id: 'sing-and-say', name: 'Sing and Say', emoji: '🎵', partner: 'RhythmABC World', desc: '跟著節奏朗讀與歌唱自然拼讀童謠，建立自信開口說英文，前往下載賺分。', url: 'https://example.com/download/sing-and-say' },
-    { id: 'daily-challenge', name: 'Daily Challenge', emoji: '👑', partner: 'StarLearner Club', desc: '每日精選自然拼讀小挑戰，連續打卡養成好習慣，跳轉下載合作應用即賺分。', url: 'https://example.com/download/daily-challenge' }
+    { id: 'az-shadow-match', name: 'A-Z幼兒字母影子配對遊戲', emoji: '🔤', partner: 'Phonics Shadow Lab', desc: '觀察英文字母輪廓與影子配對，訓練幼兒字母辨識力與自然拼讀基礎，點擊前往遊玩即可賺取積分。', url: 'https://mayng0702.github.io/matched_image/' },
+    { id: 'az-christmas-tree', name: 'A-Z奇幻聖誕樹裝飾英文遊戲', emoji: '🎄', partner: 'Festive English World', desc: '掛上 A-Z 字母裝飾品佈置奇幻聖誕樹，邊玩節日小遊戲邊記住英文字母與單字發音！', url: 'https://mayng0702.github.io/christmas_tree_decorations/' },
+    { id: 'cantonese-english-match', name: '粵語雙語生字配對學習樂園', emoji: '🗣️', partner: 'Bilingual Kids Hub', desc: '透過粵語與英語雙語生字配對互動，輕鬆建立中英詞彙聯繫與雙語聽讀能力。', url: 'https://mayng0702.github.io/cantonese_english_matching' },
+    { id: '3d-pet-paradise', name: '3D萌寵養成互動樂園', emoji: '🐶', partner: '3D Pet Interactive', desc: '照顧可愛 3D 萌寵並完成趣味英文互動任務，在陪伴與養成中快樂學習英語。', url: 'https://mayng0702.github.io/pet' },
+    { id: 'fruit-find', name: '水果找一找', emoji: '🍓', partner: 'Fun Game Matching', desc: '在繽紛水果樂園中快速找出指定水果與英文單字，訓練觀察力與反應速度。', url: 'https://mayng0702.github.io/fun_game_matching' },
+    { id: 'kids-veggie-fruit-english', name: '兒童蔬果英文學堂', emoji: '🥕', partner: 'FunApps Kids Academy', desc: '認識常見蔬菜與水果的純正英文發音與拼寫，打造生活化幼兒英語詞彙庫。', url: 'https://mayng0702.github.io/funapps/' },
+    { id: 'matching-shadow-1', name: 'Matching shadow', emoji: '👤', partner: 'Shadow Puzzle Studio', desc: '挑戰經典圖案影子配對關卡，鍛鍊空間視覺推理與專注力，點擊前往體驗儲分。', url: 'https://mayng0702.github.io/matching_shadows' },
+    { id: 'matching-shadow-2', name: 'Matching shadow 2', emoji: '✨', partner: 'Shadow Puzzle Studio', desc: '進階版影子配對第二季，更多趣味造型與挑戰關卡等你解鎖，完成體驗即賺積分！', url: 'https://mayng0702.github.io/matching_shadows_2' }
   ];
   const REWARDS = [
     { id: 'sticker', name: 'Sticker', emoji: '🌟', cost: 100, desc: '喜慶小熊限定電子貼紙一張' },
