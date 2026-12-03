@@ -29,6 +29,11 @@
   };
 </script>
 <style>
+  .game-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
   html, body { color: #FFD700; background-color: #E60012; }
   .cny-festive-bg {
     background-color: #E60012;
@@ -39,11 +44,7 @@
     background-attachment: scroll;
     min-height: 100dvh;
   }
-  .game-icon {
-  width: 80px;
-  height: 80px;
-  object-fit: contain;
-}
+
   .gold-hero-title {
     color: #FFD700;
     text-shadow: 0 2px 0 #9E5200, 0 4px 10px rgba(85, 0, 0, 0.55), 0 0 18px rgba(255, 215, 0, 0.25);
@@ -244,11 +245,7 @@
     downloadedGameIds: [],
     ledger: []
   };
-  const iconContainer = document.getElementById('modal-game-icon');
 
-iconContainer.innerHTML = `
-  <img src="${game.image}" alt="${game.name}" class="game-icon">
-`;
   let toastTimer = null;
   function showToast(message) { const box = document.getElementById('toast-box'); if (!box) return; box.textContent = message; box.classList.remove('hidden'); if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => { box.classList.add('hidden'); }, 2800); }
   function calculateMembershipExpiryText() {
@@ -439,6 +436,10 @@ iconContainer.innerHTML = `
     const profileShareBtnText = document.getElementById('profile-share-btn-text'); if (profileShareBtnText) profileShareBtnText.textContent = `分享至所有程式（+${sharePts} points）`;
     const modalShareBtnText = document.getElementById('modal-share-btn-text'); if (modalShareBtnText) modalShareBtnText.textContent = `分享至所有程式（+${sharePts} points）`;
     const shareBadgeEl = document.getElementById('share-daily-badge'); if (shareBadgeEl) shareBadgeEl.textContent = `今日剩餘 ${remainingShares}/${POINT_RULES.dailyShareLimit} 次（每次 +${sharePts}）`;
+    const iconContainer = document.getElementById('modal-game-icon');
+    iconContainer.innerHTML = `
+  <img src="${game.image}" alt="${game.name}" class="game-icon">
+`;
     renderGames(); renderRewards(summary.balance); renderLedger();
   }
   window.addEventListener('DOMContentLoaded', () => { renderAll(); setTimeout(() => { if (!userState.suppressAutoShareModal) openShareModal(); }, 1200); });
