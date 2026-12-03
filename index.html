@@ -100,7 +100,7 @@
     </div>
     <div class="flex items-center justify-between pt-2">
       <h2 class="gold-hero-title font-display font-bold text-2xl flex items-center gap-1.5"><span>Games for You</span><span class="text-xl">🎆</span></h2>
-      <button type="button" onclick="switchTab('games')" class="text-bright-gold text-xs font-bold underline underline-offset-4 hover:opacity-90">查看全部 8 款 →</button>
+      <button type="button" onclick="switchTab('games')" class="text-bright-gold text-xs font-bold underline underline-offset-4 hover:opacity-90">查看全部 15 款 →</button>
     </div>
     <div id="home-games-grid" class="grid grid-cols-2 gap-3.5"></div>
     <div class="game-white-card p-4 flex items-center justify-between gap-3">
@@ -112,9 +112,18 @@
     <div class="text-center pt-1">
       <div class="inline-block bg-black/20 border border-bright-gold/40 text-bright-gold text-xs font-extrabold px-3 py-1 rounded-full mb-1">✨ 點擊卡片睇介紹及跳轉下載儲分 ✨</div>
       <h1 class="gold-hero-title font-display font-bold text-4xl">Games for You</h1>
-      <p class="text-bright-gold/90 text-xs font-medium mt-1">精選 8 大英文自然拼讀合作遊戲，導流下載即賺積分！</p>
+      <p id="games-page-subtitle" class="text-bright-gold/90 text-xs font-medium mt-1">精選 15 大英文自然拼讀合作遊戲（第 1 / 2 頁）</p>
     </div>
     <div id="all-games-grid" class="grid grid-cols-2 gap-3.5"></div>
+    <div class="flex items-center justify-center gap-3 pt-2">
+      <button type="button" id="games-prev-btn" onclick="changeGamesPage(-1)" class="hidden gold-banner-box px-4 py-2.5 rounded-2xl font-display font-bold text-sm text-[#4A1E00] items-center gap-1.5 active:scale-95 transition">
+        <span>⭐</span><span>上一頁</span>
+      </button>
+      <div id="games-page-dots" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/20 border border-bright-gold/30 text-bright-gold text-xs font-extrabold">⭐ 第 1 / 2 頁 ⭐</div>
+      <button type="button" id="games-next-btn" onclick="changeGamesPage(1)" class="gold-banner-box px-4 py-2.5 rounded-2xl font-display font-bold text-sm text-[#4A1E00] flex items-center gap-1.5 active:scale-95 transition">
+        <span>⭐</span><span>下一頁</span><span>✨</span>
+      </button>
+    </div>
   </section>
   <section id="tab-rewards" class="tab-section hidden animate-view space-y-4">
     <div class="text-center pt-1"><h1 class="gold-hero-title font-display font-bold text-4xl">Rewards</h1></div>
@@ -135,22 +144,19 @@
       <h1 class="gold-hero-title font-display font-bold text-3xl sm:text-4xl">Profile</h1><span class="w-9"></span>
     </div>
     <div class="game-white-card p-5 space-y-4 relative">
-      <div id="profile-vip-ribbon" class="absolute -top-2.5 right-4 gold-banner-box px-3 py-1 rounded-xl text-center">
-        <div class="text-[11px] font-black text-[#4A1E00] leading-tight">👑 VIP</div>
-        <div class="text-[10px] font-bold text-[#6E3200] leading-tight">Member</div>
-      </div>
+      <div id="profile-vip-ribbon" class="absolute -top-2.5 right-4 gold-banner-box px-3 py-1 rounded-xl text-center"><div class="text-[11px] font-black text-[#4A1E00] leading-tight">👑 VIP</div><div class="text-[10px] font-bold text-[#6E3200] leading-tight">Member</div></div>
       <div class="text-center pt-1">
         <div class="w-24 h-24 mx-auto rounded-3xl bg-amber-50 border-2 border-deep-gold/40 flex items-center justify-center text-6xl shadow-inner">🧸</div>
-        <div id="profile-name-display" class="mt-2.5 flex items-center justify-center gap-1.5">
-          <h2 id="profile-member-name" onclick="startEditMemberName()" class="text-deep-gold font-display font-bold text-2xl cursor-pointer hover:underline decoration-deep-gold/60" title="點擊更改會員名稱">Liam Chen</h2>
-          <button type="button" onclick="startEditMemberName()" class="text-deep-gold/80 hover:text-deep-gold text-xs bg-amber-100/80 border border-deep-gold/30 px-2 py-0.5 rounded-full font-bold transition" title="更改名稱">✏️ 改名</button>
+        <div id="profile-name-display" class="mt-2.5 flex items-center justify-center gap-2">
+          <h2 id="profile-member-name" onclick="startEditMemberName()" title="點擊修改名稱" class="text-deep-gold font-display font-bold text-2xl cursor-pointer hover:opacity-80 transition">Liam Chen</h2>
+          <button type="button" onclick="startEditMemberName()" class="bg-amber-100 hover:bg-amber-200 text-deep-gold border border-deep-gold/30 text-[11px] font-extrabold px-2 py-0.5 rounded-full transition">✏️ 改名</button>
         </div>
-        <div id="profile-name-edit-box" class="hidden mt-2.5 flex items-center justify-center gap-1.5">
-          <input id="profile-name-input" type="text" maxlength="24" onkeydown="handleMemberNameKeydown(event)" class="w-40 text-center bg-[#FFF9E6] border-2 border-deep-gold rounded-xl px-2.5 py-1 text-deep-gold font-display font-bold text-base focus:outline-none" placeholder="輸入會員名稱" />
-          <button type="button" onclick="saveMemberName()" class="bg-laisee-red text-bright-gold text-xs font-black px-3 py-1.5 rounded-xl shadow active:scale-95 transition">儲存</button>
-          <button type="button" onclick="cancelEditMemberName()" class="bg-amber-100 text-card-gray text-xs font-bold px-2.5 py-1.5 rounded-xl border border-deep-gold/25">取消</button>
+        <div id="profile-name-edit-box" class="hidden mt-2.5 flex items-center justify-center gap-1.5 max-w-xs mx-auto">
+          <input id="profile-name-input" type="text" maxlength="24" placeholder="輸入會員名稱" onkeydown="handleMemberNameKeydown(event)" class="w-full bg-[#FFF9E6] border-2 border-deep-gold text-deep-gold font-bold text-sm px-3 py-1.5 rounded-xl focus:outline-none">
+          <button type="button" onclick="saveMemberName()" class="bg-laisee-red text-bright-gold font-black text-xs px-3 py-2 rounded-xl shrink-0">儲存</button>
+          <button type="button" onclick="cancelEditMemberName()" class="bg-amber-100 text-card-gray font-bold text-xs px-2.5 py-2 rounded-xl shrink-0">取消</button>
         </div>
-        <p id="profile-expiry-text" class="text-card-gray text-xs mt-1">Membership expires: calculating...</p>
+        <p id="profile-expiry-text" class="text-card-gray text-xs mt-1">Membership expires: --</p>
       </div>
       <div class="bg-[#FFF9E6] border border-deep-gold/25 rounded-2xl p-3.5 text-left space-y-2.5">
         <div class="flex items-center justify-between gap-2"><span class="text-deep-gold font-black text-sm">🧧 分享給朋友賺 VIP 積分</span><span id="share-daily-badge" class="text-[11px] font-bold text-deep-gold shrink-0">計算中...</span></div>
@@ -158,13 +164,7 @@
         <button type="button" onclick="handleNativeShare('會員中心自選程式分享')" class="w-full bg-laisee-red text-bright-gold font-black text-xs py-3 rounded-xl shadow flex items-center justify-center gap-1.5 active:scale-95 transition"><span>📤</span><span id="profile-share-btn-text">分享至所有程式</span></button>
       </div>
       <div class="bg-[#FFF9E6] border border-deep-gold/25 rounded-2xl p-3.5 space-y-3">
-        <div>
-          <h3 class="text-deep-gold font-extrabold text-sm">🏆 Learning Report</h3>
-          <p id="learning-rate-text" class="text-card-gray text-xs font-semibold mt-1">0% correct • Phonics Mastery</p>
-          <div class="w-full h-2.5 bg-amber-100 rounded-full overflow-hidden mt-1.5">
-            <div id="learning-rate-bar" class="gold-progress-fill h-full rounded-full" style="width: 0%;"></div>
-          </div>
-        </div>
+        <div><h3 class="text-deep-gold font-extrabold text-sm">🏆 Learning Report</h3><p id="learning-rate-text" class="text-card-gray text-xs font-semibold mt-1">0% correct • Phonics Mastery</p><div class="w-full h-2.5 bg-amber-100 rounded-full overflow-hidden mt-1.5"><div id="learning-rate-bar" class="gold-progress-fill h-full rounded-full" style="width: 0%;"></div></div></div>
         <div class="pt-2 border-t border-deep-gold/15 flex items-center justify-between"><div><h3 class="text-deep-gold font-extrabold text-sm">🛡️ Parent Controls</h3><p class="text-card-gray text-xs mt-0.5">Daily Limit • 30 minutes</p></div><span class="bg-emerald-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full">已開啟</span></div>
       </div>
       <div class="bg-[#FFF9E6] border border-deep-gold/25 rounded-2xl p-3.5 space-y-2"><div class="flex items-center justify-between"><h3 class="text-deep-gold font-extrabold text-sm">📊 實時積分計算明細</h3><span class="text-card-gray text-[11px]">JS 動態加總</span></div><div id="points-ledger-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div></div>
@@ -203,6 +203,7 @@
 <script>
   const SHARE_URL = 'https://mayng0702.github.io/chinese_new_year_v2';
   const POINT_RULES = { baseDownloadPoints: 50, baseSharePoints: 150, vipMultiplier: 2, standardMultiplier: 1, dailyShareLimit: 20 };
+  const GAMES_PER_PAGE = 8;
   const GAMES = [
     { id: 'az-shadow-match', name: 'A-Z幼兒字母影子配對遊戲', emoji: '🔤', partner: 'Phonics Shadow Lab', desc: '觀察英文字母輪廓與影子配對，訓練幼兒字母辨識力與自然拼讀基礎，點擊前往遊玩即可賺取積分。', url: 'https://mayng0702.github.io/matched_image/' },
     { id: 'az-christmas-tree', name: 'A-Z奇幻聖誕樹裝飾英文遊戲', emoji: '🎄', partner: 'Festive English World', desc: '掛上 A-Z 字母裝飾品佈置奇幻聖誕樹，邊玩節日小遊戲邊記住英文字母與單字發音！', url: 'https://mayng0702.github.io/christmas_tree_decorations/' },
@@ -211,7 +212,14 @@
     { id: 'fruit-find', name: '水果找一找', emoji: '🍓', partner: 'Fun Game Matching', desc: '在繽紛水果樂園中快速找出指定水果與英文單字，訓練觀察力與反應速度。', url: 'https://mayng0702.github.io/fun_game_matching' },
     { id: 'kids-veggie-fruit-english', name: '兒童蔬果英文學堂', emoji: '🥕', partner: 'FunApps Kids Academy', desc: '認識常見蔬菜與水果的純正英文發音與拼寫，打造生活化幼兒英語詞彙庫。', url: 'https://mayng0702.github.io/funapps/' },
     { id: 'matching-shadow-1', name: 'Matching shadow', emoji: '👤', partner: 'Shadow Puzzle Studio', desc: '挑戰經典圖案影子配對關卡，鍛鍊空間視覺推理與專注力，點擊前往體驗儲分。', url: 'https://mayng0702.github.io/matching_shadows' },
-    { id: 'matching-shadow-2', name: 'Matching shadow 2', emoji: '✨', partner: 'Shadow Puzzle Studio', desc: '進階版影子配對第二季，更多趣味造型與挑戰關卡等你解鎖，完成體驗即賺積分！', url: 'https://mayng0702.github.io/matching_shadows_2' }
+    { id: 'matching-shadow-2', name: 'Matching shadow 2', emoji: '✨', partner: 'Shadow Puzzle Studio', desc: '進階版影子配對第二季，更多趣味造型與挑戰關卡等你解鎖，完成體驗即賺積分！', url: 'https://mayng0702.github.io/matching_shadows_2' },
+    { id: 'hello-kitty-daily-record', name: 'Hello kitty daily record', emoji: '🎀', partner: 'Kitty Daily Studio', desc: '與可愛 Hello Kitty 一起記錄每日好習慣與學習小任務，輕鬆養成自律生活！', url: 'https://mayng0702.github.io/hello_kitty_records' },
+    { id: 'hello-kitty-find-difference', name: 'Hello kitty find difference', emoji: '🔍', partner: 'Kitty Puzzle Club', desc: '在精美的 Hello Kitty 插畫中細心找出不同之處，鍛鍊專注力與觀察細節能力。', url: 'https://mayng0702.github.io/hello_kitty_difference' },
+    { id: 'hello-kitty-5-difference', name: 'Hello kitty 5 difference', emoji: '🌟', partner: 'Kitty Puzzle Club', desc: '挑戰限時找出 5 個隱藏差異的 Hello Kitty 進階找茬關卡，眼明手快贏積分！', url: 'https://mayng0702.github.io/hello_kitty_5_difference' },
+    { id: 'face-matching-game', name: 'Face matching game', emoji: '😊', partner: 'Expression Play Lab', desc: '趣味表情與臉部特徵配對挑戰，幫助小朋友認識情緒表達與英文形容詞。', url: 'https://mayng0702.github.io/face_matching' },
+    { id: 'money-shop', name: 'Money shop', emoji: '💰', partner: 'Smart Kids Finance', desc: '模擬小小商店購物與找續計算，在互動買賣中學習金錢概念與日常英語對話。', url: 'https://mayng0702.github.io/money_shop' },
+    { id: 'phonics-game', name: 'Phonics game', emoji: '🔤', partner: 'Phonics Land Core', desc: '經典自然拼讀發音與字母組合練習遊戲，掌握見字讀音與聽音拼字核心技巧！', url: 'https://mayng0702.github.io/phonics_game' },
+    { id: 'car-racing-matching', name: '賽車', emoji: '🏎️', partner: 'Speedy Match Track', desc: '極速賽車配對衝刺挑戰，答對配對題目為賽車加速衝線，立即前往體驗儲分！', url: 'https://mayng0702.github.io/car_matching' }
   ];
   const REWARDS = [
     { id: 'sticker', name: 'Sticker', emoji: '🌟', cost: 100, desc: '喜慶小熊限定電子貼紙一張' },
@@ -227,6 +235,7 @@
     shareCountToday: 0,
     suppressAutoShareModal: false,
     selectedGameId: null,
+    gamesCurrentPage: 1,
     downloadedGameIds: [],
     ledger: []
   };
@@ -310,9 +319,45 @@
     return card;
   }
   function renderGames() {
-    const homeGrid = document.getElementById('home-games-grid'); const allGrid = document.getElementById('all-games-grid');
-    if (homeGrid) { homeGrid.innerHTML = ''; GAMES.slice(0, 4).forEach((game) => { homeGrid.appendChild(createGameCardElement(game)); }); }
-    if (allGrid) { allGrid.innerHTML = ''; GAMES.forEach((game) => { allGrid.appendChild(createGameCardElement(game)); }); }
+    const homeGrid = document.getElementById('home-games-grid');
+    const allGrid = document.getElementById('all-games-grid');
+    if (homeGrid) {
+      homeGrid.innerHTML = '';
+      GAMES.slice(0, 4).forEach((game) => { homeGrid.appendChild(createGameCardElement(game)); });
+    }
+    const totalPages = Math.max(1, Math.ceil(GAMES.length / GAMES_PER_PAGE));
+    if (userState.gamesCurrentPage > totalPages) userState.gamesCurrentPage = totalPages;
+    if (userState.gamesCurrentPage < 1) userState.gamesCurrentPage = 1;
+    const startIdx = (userState.gamesCurrentPage - 1) * GAMES_PER_PAGE;
+    const pageGames = GAMES.slice(startIdx, startIdx + GAMES_PER_PAGE);
+    if (allGrid) {
+      allGrid.innerHTML = '';
+      pageGames.forEach((game) => { allGrid.appendChild(createGameCardElement(game)); });
+    }
+    const subtitleEl = document.getElementById('games-page-subtitle');
+    if (subtitleEl) subtitleEl.textContent = `精選 ${GAMES.length} 大英文自然拼讀合作遊戲（第 ${userState.gamesCurrentPage} / ${totalPages} 頁）`;
+    const dotsEl = document.getElementById('games-page-dots');
+    if (dotsEl) dotsEl.textContent = `⭐ 第 ${userState.gamesCurrentPage} / ${totalPages} 頁 ⭐`;
+    const prevBtn = document.getElementById('games-prev-btn');
+    const nextBtn = document.getElementById('games-next-btn');
+    if (prevBtn) {
+      const hasPrev = userState.gamesCurrentPage > 1;
+      prevBtn.classList.toggle('hidden', !hasPrev);
+      prevBtn.classList.toggle('flex', hasPrev);
+    }
+    if (nextBtn) {
+      const hasNext = userState.gamesCurrentPage < totalPages;
+      nextBtn.classList.toggle('hidden', !hasNext);
+      nextBtn.classList.toggle('flex', hasNext);
+    }
+  }
+  function changeGamesPage(delta) {
+    const totalPages = Math.max(1, Math.ceil(GAMES.length / GAMES_PER_PAGE));
+    const targetPage = userState.gamesCurrentPage + delta;
+    if (targetPage < 1 || targetPage > totalPages) return;
+    userState.gamesCurrentPage = targetPage;
+    renderGames();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function openGameModal(gameId) {
     const game = GAMES.find((g) => g.id === gameId); if (!game) return; userState.selectedGameId = game.id;
