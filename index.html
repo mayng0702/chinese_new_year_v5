@@ -361,9 +361,9 @@
   }
   function openGameModal(gameId) {
     const game = GAMES.find((g) => g.id === gameId); if (!game) return; userState.selectedGameId = game.id;
-    const earnPts = calculateGameEarnPoints();
-    document.getElementById('modal-game-icon').textContent = game.emoji;
-    document.getElementById('modal-game-title').textContent = game.name;
+    const earnPts = calculateGameEarnPoints()
+    document.getElementById('modal-game-icon').src = game.emoji;
+    document.getElementById('modal-game-icon').alt = game.name;
     document.getElementById('modal-game-partner').textContent = `合作平台：${game.partner}`;
     document.getElementById('modal-game-desc').textContent = game.desc;
     document.getElementById('modal-download-btn').textContent = `前往合作網站下載 (+${earnPts} points)`;
