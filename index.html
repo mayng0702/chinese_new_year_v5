@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Phonics Land</title>
+<title>麻糬樂園</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+HK:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@
 <main class="max-w-md mx-auto px-4 pt-1 pb-28">
   <section id="tab-home" class="tab-section animate-view space-y-4">
     <div class="text-center pt-1">
-      <h1 class="gold-hero-title font-display font-bold text-4xl sm:text-5xl tracking-tight">Phonics Land</h1>
+      <h1 class="gold-hero-title font-display font-bold text-4xl sm:text-5xl tracking-tight">麻糬樂園</h1>
       <p class="text-bright-gold/90 text-xs font-semibold tracking-wider mt-1">✨ 喜慶英文自然拼讀學習導流站 ✨</p>
     </div>
     <div class="relative pt-2">
@@ -399,7 +399,7 @@
   function shareToFriends() { openShareModal(); }
   async function handleNativeShare(sourceLabel) {
     if (userState.shareCountToday >= POINT_RULES.dailyShareLimit) { showToast(`今日分享賺分已達上限（每日 ${POINT_RULES.dailyShareLimit} 次）`); return; }
-    const shareData = { title: 'Phonics Land 喜慶學習樂園', text: '🧧 一齊嚟 Phonics Land 玩英文自然拼讀遊戲賺積分換獎賞！', url: SHARE_URL };
+    const shareData = { title: 'Little Mochiiii 麻糬樂園', text: '🧧 一齊嚟 麻糬樂園 玩遊戲賺積分換獎賞！', url: SHARE_URL };
     let sharedViaNative = false;
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try { await navigator.share(shareData); sharedViaNative = true; } catch (err) { if (err && err.name === 'AbortError') { showToast('已取消分享，未發放分享積分'); return; } }
